@@ -33,10 +33,10 @@ end
 RUBY
 
 cask "jeeva-studio" do
-  version "1.41.0,20261117"
-  sha256 "1d1eedc631b2df7b2fb4381ea2696e68561f8658537abf030135f62ce67981f3"
+  version "1.42.0,20261117"
+  sha256 "be189976631f6979776389f9216b3f6aa6fa24377f7027a6318e55d2916fb96e"
 
-  url "https://downloads.jeeva.io/releases/v1.41.0-app/Jeeva-v1.41.0-app-arm64.dmg",
+  url "https://downloads.jeeva.io/releases/v1.42.0-app/Jeeva-v1.42.0-app-arm64.dmg",
       header: "@#{Dir.home}/.config/jeeva/download-header"
   name "Jeeva Studio"
   desc "Native workspace for coding agents"
