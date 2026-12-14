@@ -37,32 +37,18 @@ signed, notarized and stapled. The CLI currently reports its crate version
 Revoking a download key blocks new downloads, not use of a previously downloaded
 app or a copy in Homebrew's local cache.
 
-## Licence delivery
+## Licences
 
-Install and upgrade download a signed licence from the same key-protected
-`downloads.jeeva.io` service as the app. The cask checks its SHA-256 and validity
-window, then calls the installed app's `jeeva org licence install` command to
-verify its signature and write `~/.config/jeeva/org/licence.json`. A failed
-download, checksum, validity or signature check fails the step without replacing
-an existing licence. Temporary downloads are removed. No licence or vendor
-signing secret belongs in this public repository.
+Homebrew installs the app and CLI. Install, reinstall and upgrade leave the
+licence, registration and trial dates in the user's Jeeva configuration alone.
+The download key authorizes the package download only.
 
-The current licence expires on **2026-12-17 at 09:58 UTC**. Homebrew reports the
-cask as `1.56.0,20261117`: the second component identifies the licence delivery.
-Upgrade from an older release with `brew update` followed by
-`brew upgrade --cask jeevallc/jeeva/jeeva-studio`. `brew update` alone only updates
-metadata. If retrying a failed postflight on an installed current version, use
-`brew reinstall --cask jeevallc/jeeva/jeeva-studio` (add
-`--appdir="$HOME/Applications"` for a user-local installation).
-
-Before expiry, generate a new signed file with `script/release-30-day.sh licence`
-in the Jeeva source repository. Verify it with the released CLI, upload it to
-`jeeva-private-releases/releases/licences/<sha256>.json` with private/no-store
-caching, and check that missing/invalid download keys get HTTP 401. Update the
-licence URL, checksum, expiry documentation and second version component in this
-tap, then push. Keep the app version as the first component and its DMG URL and
-checksum tied to that release. A licence refresh requires `brew upgrade` (or a
-manual `jeeva org licence install`); the app does not automatically renew it.
+A registered Mac gets its licence from its own organization. If an older
+installer replaced it, use **Settings → Organization → Check in now** or
+`jeeva org licence refresh` to retrieve the organization's signed licence.
+A new personal installation without a licence uses Jeeva's own trial flow.
+The control plane signs the trial and keeps its original expiry across
+reinstalls. Never bundle a licence or add a licence installer to a cask.
 
 The download gateway's source is `distribution/worker.mjs`. It admits only
 versioned DMG/ZIP paths and content-addressed licence JSON paths, after checking
@@ -107,16 +93,10 @@ Validation:
 node tests/downloads.mjs
 node tests/download_keys.mjs
 HOMEBREW_DEVELOPER=1 brew ruby tests/licence_postflight.rb
-# Optional live test: requires the app in ~/Applications and a download key; installs the licence.
-HOMEBREW_DEVELOPER=1 brew ruby -- tests/licence_postflight.rb --sandbox
 ```
 
-The licence step explicitly declares network access and access to `~/.config/jeeva`
-for Homebrew’s sandbox. Its config path comes from Homebrew’s original home
-context because the sandbox replaces the child process’s home directory.
-
-The cask uses Homebrew's current `postflight_steps` API. Run `brew update` before
-installing or upgrading so Homebrew understands it.
+The cask test loads both variants through Homebrew and checks that each
+installs only the app and CLI, with the authenticated download intact.
 
 From 1.12.0 the app is slim: there is no larger variant with bundled video tools, and
 `jeeva-studio-bundled` is deprecated in favour of `jeeva-dependencies`. Uninstall it
@@ -153,7 +133,7 @@ the file its own build names.
 
 `jeeva-studio-bundled` installs the same app with Node.js, HyperFrames, headless
 Chrome, FFmpeg and tracking models carried in the app (about 1 GB download).
-It uses the same download key and signed licence installation as `jeeva-studio`.
+It uses the same download key as `jeeva-studio` and leaves the licence alone.
 The two casks conflict because they install the same app and CLI.
 
 For a new installation:
@@ -172,11 +152,6 @@ brew install --cask --appdir="$HOME/Applications" jeevallc/jeeva/jeeva-studio-bu
 
 Do not use `--zap`: a normal uninstall preserves user configuration and licence.
 Future updates use `brew upgrade --cask jeevallc/jeeva/jeeva-studio-bundled`.
-Validate the bundled cask with:
-
-```sh
-HOMEBREW_DEVELOPER=1 brew ruby -- tests/licence_postflight.rb jeeva-studio-bundled
-```
 
 ## Install local models once, separately from Studio
 
