@@ -93,10 +93,13 @@ Validation:
 node tests/downloads.mjs
 node tests/download_keys.mjs
 HOMEBREW_DEVELOPER=1 brew ruby tests/licence_postflight.rb
+HOMEBREW_DEVELOPER=1 brew ruby tests/dependencies_installer.rb
 ```
 
 The cask test loads both variants through Homebrew and checks that each
-installs only the app and CLI, with the authenticated download intact.
+installs only the app and CLI, with the authenticated download intact. The
+dependencies test runs that cask's installer with a stand-in for `jeeva`, and
+checks that it gets the pack's file and the user's own home, and can open a disk image.
 
 From 1.12.0 the app is slim: there is no larger variant with bundled video tools, and
 `jeeva-studio-bundled` is deprecated in favour of `jeeva-dependencies`. Uninstall it
