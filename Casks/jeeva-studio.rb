@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 cask "jeeva-studio" do
-  version "1.62.3,20261117"
-  sha256 "a9d66d133e59d1e2c21e168e00200074c52aabaaf8a7f211af690ee967150ea2"
+  version "1.64.0,20261117"
+  sha256 "3602af68e3ed43f89b63c7b3da5a313d195cc1e291406d00ee948a68057ee506"
 
-  url "https://downloads.jeeva.io/releases/v1.62.3-app/Jeeva-v1.62.3-app-arm64.dmg",
+  url "https://downloads.jeeva.io/releases/v1.64.0-app/Jeeva-v1.64.0-app-arm64.dmg",
       header: "@#{Dir.home}/.config/jeeva/download-header"
   name "Jeeva Studio"
   desc "Native workspace for coding agents"
